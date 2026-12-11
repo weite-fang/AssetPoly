@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AssetPoly｜夫妻資產大富翁</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ==================== START COVER SCREEN ==================== -->
+    <section id="start-screen" class="screen active" aria-label="遊戲封面">
+      <div class="cover-card">
+        <div class="cover-badge">🏡 V8 夫妻全球分散計畫・遊戲化版</div>
+        <h1 class="cover-title">AssetPoly</h1>
+        <p class="cover-subtitle">夫妻資產大富翁：18 年築夢 × 30 年安心退休</p>
+
+        <div class="cover-mascot-wrap" aria-hidden="true">
+          <canvas id="cover-mascot-canvas" width="280" height="120"></canvas>
+        </div>
+
+        <div class="cover-intro">
+          把難懂的資產配置表變成一場溫暖的人生桌遊！<br />
+          一起走過 <strong>2026–2043 築夢累積期</strong>，再挑戰 <strong>2044–2073 退休四大試煉</strong>。
+        </div>
+
+        <div class="perspective-picker" role="radiogroup" aria-label="選擇遊玩視角">
+          <div class="picker-label">選擇遊玩視角</div>
+          <div class="picker-options">
+            <button type="button" class="pill-btn active" data-perspective="merged">
+              <span class="pill-icon">💑</span>
+              <span class="pill-main">夫妻合體</span>
+              <span class="pill-sub">575萬 → 4,893萬</span>
+            </button>
+            <button type="button" class="pill-btn" data-perspective="wife">
+              <span class="pill-icon">👩</span>
+              <span class="pill-main">老婆獨立</span>
+              <span class="pill-sub">台股 0050+009826</span>
+            </button>
+            <button type="button" class="pill-btn" data-perspective="husband">
+              <span class="pill-icon">👨</span>
+              <span class="pill-main">老公獨立</span>
+              <span class="pill-sub">美股 VOO+VT</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-actions">
+          <button type="button" id="btn-start-game" class="btn-primary btn-giant">
+            🎲 點擊開始遊戲（Start）
+          </button>
+          <button type="button" id="btn-jump-ch2" class="btn-secondary">
+            🏖️ 直接體驗：第二章 退休 30 年試煉
+          </button>
+        </div>
+
+        <div class="cover-controls-hint">
+          <span>📱 手機：點擊下方大按鈕遊玩</span>
+          <span>⌨️ 電腦：Space 推進・1/2/3 選卡・F 加速・M 靜音</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MAIN GAME SCREEN ==================== -->
+    <section id="game-screen" class="screen" aria-label="遊戲主畫面">
+      <!-- Top HUD -->
+      <header class="hud-top">
+        <div class="hud-left">
+          <span id="hud-chapter-badge" class="badge-chapter">第一章・築夢累積</span>
+          <span id="hud-year-age" class="hud-year">2026｜老公38・老婆40</span>
+        </div>
+        <div class="hud-right">
+          <button type="button" id="btn-speed" class="icon-btn" title="切換速度 (F)">⚡1x</button>
+          <button type="button" id="btn-auto" class="icon-btn" title="自動巡航">▶️自動</button>
+          <button type="button" id="btn-mute" class="icon-btn" title="開關音效 (M)">🔊</button>
+          <button type="button" id="btn-home" class="icon-btn" title="返回首頁">🏠</button>
+        </div>
+      </header>
+
+      <!-- Core Stats Strip -->
+      <div class="stats-strip">
+        <div class="stat-pill stat-wealth">
+          <div class="stat-label" id="stat-wealth-label">總資產</div>
+          <div class="stat-value" id="stat-wealth-val">574.7 萬</div>
+          <div class="stat-sub" id="stat-wealth-sub">目標 4,893 萬</div>
+        </div>
+        <div class="stat-pill stat-shield">
+          <div class="stat-label" id="stat-shield-label">定存現金牆</div>
+          <div class="stat-value" id="stat-shield-val">0 萬</div>
+          <div class="stat-sub" id="stat-shield-sub">🛡️ 築牆中</div>
+        </div>
+        <div class="stat-pill stat-happy">
+          <div class="stat-label">夫妻幸福度</div>
+          <div class="stat-value" id="stat-happy-val">❤️ 85</div>
+          <div class="happy-bar-track"><div id="stat-happy-bar" class="happy-bar-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+
+      <!-- Chapter 2 Ghost Comparison Bar (hidden in Ch.1) -->
+      <div id="ghost-compare-bar" class="ghost-bar hidden">
+        <div class="ghost-item ghost-ours">
+          <span class="ghost-tag">🛡️ 我們 GK 提領</span>
+          <span id="ghost-ours-monthly" class="ghost-num">月領 18.3 萬</span>
+          <span id="ghost-ours-status" class="ghost-badge">穩健運行</span>
+        </div>
+        <div class="ghost-vs">VS</div>
+        <div class="ghost-item ghost-fixed">
+          <span class="ghost-tag">👻 傳統固定 4%</span>
+          <span id="ghost-fixed-wealth" class="ghost-num">剩 4,893 萬</span>
+          <span id="ghost-fixed-status" class="ghost-badge">對照中</span>
+        </div>
+      </div>
+
+      <!-- Canvas Board Stage -->
+      <main class="board-stage">
+        <canvas id="board-canvas"></canvas>
+        <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+      </main>
+
+      <!-- Asset Portfolio Breakdown Strip -->
+      <div class="portfolio-strip" id="portfolio-strip">
+        <div class="portfolio-side side-wife" id="side-wife-card">
+          <div class="side-header">
+            <span>👩 老婆台股戶</span>
+            <strong id="wife-total-val">384.4 萬</strong>
+          </div>
+          <div class="asset-chips" id="wife-chips"></div>
+        </div>
+        <div class="portfolio-side side-husband" id="side-husband-card">
+          <div class="side-header">
+            <span>👨 老公美股戶</span>
+            <strong id="husband-total-val">190.3 萬</strong>
+          </div>
+          <div class="asset-chips" id="husband-chips"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Control Dock -->
+      <footer class="control-dock">
+        <div id="story-ticker" class="story-ticker">
+          準備出發！點擊下方按鈕開啟 2026 夫妻築夢之旅 🎲
+        </div>
+        <div class="dock-buttons">
+          <button type="button" id="btn-roll" class="btn-primary btn-roll">
+            🎲 擲骰前進下一年
+          </button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ==================== EVENT DECISION MODAL ==================== -->
+    <div id="event-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card event-card">
+        <div class="event-header">
+          <span id="event-badge" class="event-badge">2029｜市場考驗</span>
+          <span id="event-icon" class="event-icon">📉</span>
+        </div>
+        <h2 id="event-title" class="modal-title">事件標題</h2>
+        <p id="event-desc" class="event-desc">事件說明內容</p>
+        <div id="event-choices" class="event-choices"></div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 1 SUMMARY MODAL ==================== -->
+    <div id="ch1-summary-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card summary-card">
+        <div class="summary-ribbon">🎉 第一章通關・2043 退休封庫！</div>
+        <div class="rank-circle" id="ch1-rank">S</div>
+        <h2 id="ch1-title" class="modal-title">收庫圓滿！築夢大成功</h2>
+        <p id="ch1-subtitle" class="summary-subtitle">你們用 18 年紀律把資產滾出了驚人雪球！</p>
+
+        <div class="summary-grid" id="ch1-stats-grid"></div>
+        <div class="medals-row" id="ch1-medals"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-goto-ch2" class="btn-primary btn-giant">
+            🏖️ 帶著退休金進入第二章試煉
+          </button>
+          <button type="button" id="btn-replay-ch1" class="btn-secondary">
+            🔄 重玩第一章
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCENARIO SELECT MODAL ==================== -->
+    <div id="scenario-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card scenario-card">
+        <div class="summary-ribbon">🏖️ 第二章・2044–2073 退休 30 年壓力測試</div>
+        <h2 class="modal-title">選擇退休試煉關卡</h2>
+        <p id="scenario-capital-note" class="summary-subtitle">
+          帶入初始退休金：4,892.5 萬（空頭可用水桶 386.1 萬）
+        </p>
+
+        <div class="scenario-perspective-row">
+          <span>試煉視角：</span>
+          <div class="mini-pills" id="scenario-perspective-pills">
+            <button type="button" class="mini-pill active" data-perspective="merged">💑 夫妻合體</button>
+            <button type="button" class="mini-pill" data-perspective="wife">👩 老婆獨立</button>
+            <button type="button" class="mini-pill" data-perspective="husband">👨 老公獨立</button>
+          </div>
+        </div>
+
+        <div id="scenario-list" class="scenario-list"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-scenario-back" class="btn-secondary">返回</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CHAPTER 2 ENDING MODAL ==================== -->
+    <div id="ending-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card ending-card">
+        <div id="ending-ribbon" class="summary-ribbon">🏆 30 年退休大冒險・圓滿通關！</div>
+        <h2 id="ending-title" class="modal-title">環遊世界退休傳奇</h2>
+        <p id="ending-desc" class="summary-subtitle">說明文字</p>
+
+        <div class="chart-wrap">
+          <div class="chart-legend">
+            <span class="legend-ours">● 我們 GK＋水桶</span>
+            <span class="legend-fixed">● 傳統固定 4% 幽靈</span>
+          </div>
+          <canvas id="ending-chart-canvas" width="520" height="170"></canvas>
+        </div>
+
+        <div class="summary-grid" id="ending-stats-grid"></div>
+        <div id="ending-insight" class="insight-box"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-try-other-scenario" class="btn-primary">
+            🗺️ 挑戰其他退休情境
+          </button>
+          <button type="button" id="btn-restart-all" class="btn-secondary">
+            🏠 回到封面重新開始
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
