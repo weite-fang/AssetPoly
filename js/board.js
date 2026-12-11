@@ -299,6 +299,10 @@ window.BoardRenderer = (function () {
     if (t.mood === 'raise') return { bg: '#F0E8FF', border: '#9F85E0', lip: '#BFAEE8', txt: '#56399E' };
     if (t.mood === 'shield') return { bg: '#E0F4FF', border: '#5BB8E8', lip: '#9AD4F2', txt: '#1A628A' };
     if (t.special === 'start' || t.special === 'finish') return { bg: '#FFF2CC', border: '#F2B632', lip: '#E3C06B', txt: '#8C5B00' };
+    if (t.special === 'chance') return { bg: '#E3F7FF', border: '#4DB6E8', lip: '#9DD6F2', txt: '#18638C' };
+    if (t.special === 'fate') return { bg: '#FFF0DF', border: '#F29446', lip: '#E8B68B', txt: '#9C4D0C' };
+    if (t.special === 'dream') return { bg: '#FFEAF1', border: '#FF7FA0', lip: '#EBA8BC', txt: '#A6284C' };
+    if (t.special === 'bonus') return { bg: '#F1EAFF', border: '#9B7EE6', lip: '#C2B0EB', txt: '#53359E' };
     if (t.special === 'event') return { bg: '#FFE9EE', border: '#FF8DA1', lip: '#EBB0BC', txt: '#A12E48' };
     if (t.visited) return { bg: '#EAFAEF', border: '#6CCB94', lip: '#A4DDBB', txt: '#1E7042' };
     return { bg: '#FFFFFF', border: '#E6D4B8', lip: '#D8C2A2', txt: '#6E5A68' };

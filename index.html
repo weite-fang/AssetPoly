@@ -23,7 +23,7 @@
 
         <div class="cover-intro">
           把難懂的資產配置表變成一場溫暖的人生桌遊！<br />
-          一起走過 <strong>2026–2043 築夢累積期</strong>，再挑戰 <strong>2044–2073 退休四大試煉</strong>。
+          一起走過 <strong>2026–2043 築夢累積期</strong>，再挑戰 <strong>2044–2073 五大退休試煉（含平行宇宙）</strong>。
         </div>
 
         <div class="perspective-picker" role="radiogroup" aria-label="選擇遊玩視角">
@@ -51,9 +51,14 @@
           <button type="button" id="btn-start-game" class="btn-primary btn-giant">
             🎲 點擊開始遊戲（Start）
           </button>
-          <button type="button" id="btn-jump-ch2" class="btn-secondary">
-            🏖️ 直接體驗：第二章 退休 30 年試煉
-          </button>
+          <div class="cover-sub-actions">
+            <button type="button" id="btn-jump-ch2" class="btn-secondary">
+              🏖️ 直接玩退休篇
+            </button>
+            <button type="button" id="btn-open-trophy" class="btn-secondary btn-trophy">
+              🏆 收藏圖鑑 <span id="cover-trophy-count" class="trophy-count-pill">0/15</span>
+            </button>
+          </div>
         </div>
 
         <div class="cover-controls-hint">
@@ -70,6 +75,7 @@
         <div class="hud-left">
           <span id="hud-chapter-badge" class="badge-chapter">第一章・築夢累積</span>
           <span id="hud-year-age" class="hud-year">2026｜老公38・老婆40</span>
+          <button type="button" id="hud-modifier-pill" class="modifier-pill" title="點擊查看本局時代詞綴">🤖 AI 黃金浪潮</button>
         </div>
         <div class="hud-right">
           <button type="button" id="btn-speed" class="icon-btn" title="切換速度 (F)">⚡1x</button>
@@ -227,21 +233,49 @@
         </div>
 
         <div class="summary-grid" id="ending-stats-grid"></div>
+        <div id="ending-unlocks" class="medals-row hidden"></div>
         <div id="ending-insight" class="insight-box"></div>
 
         <div class="modal-actions">
           <button type="button" id="btn-try-other-scenario" class="btn-primary">
             🗺️ 挑戰其他退休情境
           </button>
-          <button type="button" id="btn-restart-all" class="btn-secondary">
-            🏠 回到封面重新開始
-          </button>
+          <div class="cover-sub-actions">
+            <button type="button" id="btn-ending-trophy" class="btn-secondary btn-trophy">
+              🏆 查看成就圖鑑
+            </button>
+            <button type="button" id="btn-restart-all" class="btn-secondary">
+              🏠 回到封面
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== TROPHY COLLECTION MODAL ==================== -->
+    <div id="trophy-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+      <div class="modal-card trophy-card">
+        <div class="summary-ribbon">🏆 AssetPoly 夫妻成就圖鑑・本機自動存檔</div>
+        <h2 class="modal-title">收藏與征服進度</h2>
+        <div class="trophy-overview" id="trophy-overview"></div>
+
+        <div class="trophy-section-title">🗺️ 15 格全角色 × 全關卡征服牆</div>
+        <div id="trophy-matrix" class="trophy-matrix"></div>
+
+        <div class="trophy-section-title">🎖️ 專屬稱號收藏館</div>
+        <div id="trophy-titles" class="trophy-titles-grid"></div>
+
+        <div class="modal-actions">
+          <button type="button" id="btn-trophy-close" class="btn-primary">返回繼續遊玩</button>
+          <button type="button" id="btn-trophy-reset" class="btn-text-danger">清除本機成就紀錄</button>
         </div>
       </div>
     </div>
   </div>
 
   <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/events.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/engine.js"></script>
   <script src="js/board.js"></script>
